@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+torch
+torchaudio
+numpy
+faiss-cpu
+python-multipart
+librosa
+pydantic
+pydantic-settings
+requests
+speechbrain
+scikit-learn
+pytest

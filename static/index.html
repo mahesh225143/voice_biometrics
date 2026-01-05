@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Biometrics | Secure Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-orb"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-fingerprint"></i> VoiceID
+            </div>
+            <p class="subtitle">Secure Voice Authentication Platform</p>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('enroll')">Enroll</button>
+            </div>
+
+            <!-- LOGIN VIEW -->
+            <div id="login-view" class="view active">
+                <div class="mic-container">
+                    <div class="visualizer-ring"></div>
+                    <button id="login-mic-btn" class="mic-btn">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                </div>
+                <p id="login-status" class="status-text">Tap mic to speak...</p>
+                <div id="login-result" class="result-card hidden">
+                    <!-- Dynamic Result -->
+                </div>
+            </div>
+
+            <!-- ENROLL VIEW -->
+            <div id="enroll-view" class="view hidden">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Enter User Reference ID" class="input-field">
+                </div>
+                <div class="mic-container">
+                    <div class="visualizer-ring"></div>
+                    <button id="enroll-mic-btn" class="mic-btn">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </button>
+                </div>
+                <p id="enroll-status" class="status-text">Tap to record 5s sample...</p>
+                <div id="enroll-result" class="result-card hidden">
+                    <!-- Dynamic Result -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>

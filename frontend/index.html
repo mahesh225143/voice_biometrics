@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Biometrics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎙️ VoiceAuth</div>
+            <h1>Biometric Authentication</h1>
+            <p>Secure login with your voice.</p>
+        </header>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="enroll">Enroll Voice</button>
+                <button class="tab-btn" data-tab="login">Login</button>
+            </div>
+
+            <div id="enroll" class="tab-content active">
+                <div class="input-group">
+                    <label>Username (Reference)</label>
+                    <input type="text" id="enroll-user" placeholder="e.g. user_123" value="user_123">
+                </div>
+                <div class="action-area">
+                    <p class="instruction">Press record and say: "My voice is my password."</p>
+                    <button class="record-btn" id="enroll-record-btn">
+                        <span class="icon">🔴</span> Record
+                    </button>
+                    <div class="visualizer" id="enroll-viz"></div>
+                </div>
+                <button class="action-btn" id="enroll-submit-btn" disabled>Enroll Now</button>
+            </div>
+
+            <div id="login" class="tab-content">
+                <div class="action-area">
+                    <p class="instruction">Press record and verify your identity.</p>
+                    <button class="record-btn" id="login-record-btn">
+                        <span class="icon">🔴</span> Record
+                    </button>
+                    <div class="visualizer" id="login-viz"></div>
+                </div>
+                <button class="action-btn" id="login-submit-btn" disabled>Authenticate</button>
+            </div>
+
+            <div class="status-box" id="status-box" style="display: none;">
+                <h3 id="status-title">Status</h3>
+                <p id="status-msg">...</p>
+                <pre id="status-json"></pre>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
